@@ -1,17 +1,19 @@
 {
     "name": "werrys3021/guess-number",
-    "description": "A console number guessing game",
+    "description": "Console number guessing game with SQLite database",
     "type": "project",
     "autoload": {
         "psr-4": {
             "Werrys3021\\GuessNumber\\": "src/"
         }
     },
-    "bin": ["bin/guess-number.php", "bin/guess-number.bat"],
+    "bin": ["bin/guess-number.php"],
     "require": {
-        "wp-cli/php-cli-tools": "^0.12"
+        "wp-cli/php-cli-tools": "^0.11.22"
     },
     "require-dev": {
         "squizlabs/php_codesniffer": "^3.7"
-    }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
