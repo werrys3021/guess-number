@@ -19,8 +19,6 @@ class CLIHandler
     {
         $argc = count($argv);
         $playerName = 'Guest';
-
-        // Извлекаем имя игрока если указано
         $nameIndex = array_search('--player', $argv);
         if ($nameIndex !== false && isset($argv[$nameIndex + 1])) {
             $playerName = $argv[$nameIndex + 1];

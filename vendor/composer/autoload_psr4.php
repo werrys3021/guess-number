@@ -7,4 +7,5 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Werrys3021\\GuessNumber\\' => array($baseDir . '/src'),
+    'RedBeanPHP\\' => array($vendorDir . '/gabordemooij/redbean/RedBeanPHP'),
 );

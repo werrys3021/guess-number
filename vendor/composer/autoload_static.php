@@ -15,12 +15,20 @@ class ComposerStaticInit853281ab258d100ae0ec8ce46777d8a4
         array (
             'Werrys3021\\GuessNumber\\' => 23,
         ),
+        'R' => 
+        array (
+            'RedBeanPHP\\' => 11,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
         'Werrys3021\\GuessNumber\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
+        ),
+        'RedBeanPHP\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/gabordemooij/redbean/RedBeanPHP',
         ),
     );
 

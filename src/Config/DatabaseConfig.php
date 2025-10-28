@@ -5,6 +5,7 @@ namespace Werrys3021\GuessNumber\Config;
 class DatabaseConfig
 {
     private string $dbPath;
+    private static bool $initialized = false;
 
     public function __construct(string $dbPath = null)
     {
@@ -16,44 +17,27 @@ class DatabaseConfig
         }
     }
 
-    public function getConnection(): \PDO
-    {
-        $dsn = "sqlite:" . $this->dbPath;
-        $pdo = new \PDO($dsn);
-        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $pdo->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
-        
-        return $pdo;
-    }
-
     public function initializeDatabase(): void
     {
-        $pdo = $this->getConnection();
+        if (self::$initialized) {
+            return;
+        }
+
+        // Подключаем RedBeanPHP
+        require_once __DIR__ . '/../../vendor/autoload.php';
         
-        $pdo->exec("
-            CREATE TABLE IF NOT EXISTS games (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                player_name TEXT NOT NULL DEFAULT 'Guest',
-                max_number INTEGER NOT NULL,
-                max_attempts INTEGER NOT NULL,
-                secret_number INTEGER NOT NULL,
-                is_won BOOLEAN NOT NULL,
-                attempts_count INTEGER NOT NULL,
-                start_time DATETIME DEFAULT CURRENT_TIMESTAMP,
-                end_time DATETIME
-            )
-        ");
-        
-        $pdo->exec("
-            CREATE TABLE IF NOT EXISTS attempts (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                game_id INTEGER NOT NULL,
-                attempt_number INTEGER NOT NULL,
-                guess_number INTEGER NOT NULL,
-                result TEXT NOT NULL,
-                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
-                FOREIGN KEY (game_id) REFERENCES games (id) ON DELETE CASCADE
-            )
-        ");
+        // Настройка RedBean (только если еще не настроен)
+        if (!class_exists('R') || !\RedBeanPHP\R::testConnection()) {
+            \RedBeanPHP\R::setup('sqlite:' . $this->dbPath);
+            \RedBeanPHP\R::useFeatureSet('novice/latest');
+            \RedBeanPHP\R::freeze(false); // Разрешаем изменение структуры
+        }
+
+        self::$initialized = true;
+    }
+
+    public function getRedBean(): void
+    {
+        $this->initializeDatabase();
     }
 }
